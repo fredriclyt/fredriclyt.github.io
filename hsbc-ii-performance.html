@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Yutian (Frédéric) Li, BBA student in Business Analytics and Computer Science at The University of Hong Kong.">
+<title>Investment &amp; Insurance (I&amp;I) Business Performance: Variance and Trend Analysis · Yutian (Frédéric) Li</title>
+<style>
+:root{color-scheme:light;--paper:#f8f9f4;--ink:#1a2b24;--muted:#4b5951;--accent:#265c46;--rule:#d8dfd4;--tint:#e9efe5;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+p,h1,h2,h3,figure{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:600}
+ul{margin:0;padding:0}
+section[id]{scroll-margin-block-start:1.5rem}
+.wrap{width:min(1064px,calc(100% - 80px));margin-inline:auto}
+html[lang="en"] .zh,html[lang="zh-Hans"] .en{display:none!important}
+.masthead{border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--paper);z-index:5}
+.masthead .wrap{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mark{width:41px;height:41px;display:inline-grid;place-items:center;flex:none;background:var(--tint);border:1px solid #cbd8cc;border-radius:50%;color:#204a38;font:600 16px/1 var(--serif);letter-spacing:-.05em;text-decoration:none}
+.mark:hover{background:#dbe9dc}
+nav{display:flex;align-items:center;gap:clamp(14px,3vw,34px)}
+nav a,nav button{color:var(--muted);font-weight:550;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
+nav a:hover{text-decoration:underline}
+nav button{color:var(--accent)}
+nav button:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,28%);align-items:start;column-gap:clamp(38px,7vw,90px);padding-block:clamp(44px,5vw,70px)}
+.han{color:var(--accent);font-size:16px;letter-spacing:.22em;font-weight:550;margin-bottom:7px}
+.hero h1{font-size:clamp(48px,6.6vw,88px);line-height:1;letter-spacing:-.05em;margin-left:-.03em;text-wrap:balance}
+.bio{max-width:62ch;margin-top:22px;color:var(--muted)}
+.bio p+p{margin-top:12px}
+.bio strong{color:var(--ink);font-weight:650}
+.profile-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:43px;padding:7px 14px;border:1px solid #cbd8cc;border-radius:6px;font-size:14px;font-weight:650;text-decoration:none}
+.btn:hover{background:var(--tint)}
+.btn.primary{background:#224d3a;border-color:#224d3a;color:#fff}
+.btn.primary:hover{background:#153c2b;color:#fff}
+.side{display:grid;gap:16px}
+.portrait{padding:9px;background:var(--tint);border:1px solid #ccd9cc;border-radius:13px}
+.portrait img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
+.card{padding:14px 15px 15px;background:#f0f3ec;border:1px solid var(--rule);border-radius:9px}
+.card h2{font-size:22px;letter-spacing:-.03em;line-height:1.2}
+.card dl{margin:10px 0 0;display:grid;gap:9px}
+.card dt{color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.03em}
+.card dd{margin:1px 0 0;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.chip{display:inline-flex;align-items:center;min-height:28px;padding:2px 8px;border:1px solid #ced9cf;border-radius:5px;background:var(--paper);font-size:13px;font-weight:550}
+.section{border-top:1px solid var(--rule);padding-block:36px 48px}
+.section-title{font-size:clamp(36px,4.3vw,54px);letter-spacing:-.045em;line-height:1.08}
+.prose{max-width:68ch;margin-top:18px;color:var(--muted)}
+.prose p+p{margin-top:12px}
+.prose strong{color:var(--ink);font-weight:650}
+.rows{list-style:none;margin-top:10px}
+.rows>li{border-top:1px solid var(--rule)}
+.rows>li:first-child{border-top:0}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:26px;padding:24px 0;align-items:start}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;background:var(--tint);color:#254936;font-size:11px;font-weight:720;letter-spacing:.045em}
+.when{display:block;margin-top:8px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.row h3{font-size:clamp(21px,2.4vw,27px);line-height:1.2;letter-spacing:-.02em}
+.row h3 a{color:var(--ink);text-decoration:none}
+.row h3 a:hover{color:var(--accent);text-decoration:underline}
+.desc{margin-top:6px;color:var(--muted);font-size:15px;max-width:70ch}
+.links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
+.links a{font-size:13px;font-weight:650;text-decoration-color:#8da494}
+.sub{margin-top:26px;font-size:28px;letter-spacing:-.03em}
+.edu{list-style:none;margin-top:12px}
+.edu li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:26px;padding:14px 0;border-top:1px solid var(--rule)}
+.edu li:first-child{border-top:0}
+.contact-list{list-style:none;margin-top:18px;display:grid;gap:10px}
+.contact-list li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:baseline}
+.contact-list span{color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--rule);padding:21px 0 25px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px}
+.back{display:inline-block;margin-top:34px;font-size:14px;font-weight:650}
+.case{padding-block:18px 60px;max-width:760px}
+.case h1{font-size:clamp(32px,4.2vw,48px);line-height:1.1;letter-spacing:-.035em;margin-top:10px}
+.case .meta{margin-top:12px;color:var(--muted);font-size:14px}
+.case h2{font-size:26px;letter-spacing:-.025em;margin-top:34px;padding-top:22px;border-top:1px solid var(--rule)}
+.case p{margin-top:12px;color:var(--muted)}
+.case ul{margin-top:10px;padding-left:1.15em;color:var(--muted)}
+.case li+li{margin-top:6px}
+@media (max-width:760px){
+ .wrap{width:calc(100% - 40px)}
+ .hero{grid-template-columns:1fr;gap:26px;padding-block:34px 40px}
+ .row,.edu li{grid-template-columns:1fr;gap:8px}
+ .contact-list li{grid-template-columns:1fr;gap:0}
+}
+@media (max-width:520px){
+ .masthead .wrap{min-height:60px;gap:8px}
+ nav{gap:12px;flex-wrap:wrap;justify-content:flex-end}
+ nav a,nav button{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body data-title-en="Investment &amp; Insurance (I&amp;I) Business Performance: Variance and Trend Analysis · Yutian (Frédéric) Li" data-title-zh="投资与保险（I&amp;I）业务表现：差异与趋势分析 · 黎宇添">
+
+<header class="masthead"><div class="wrap">
+  <a class="mark" href="../index.html" aria-label="Yutian (Frédéric) Li">FL</a>
+  <nav aria-label="Main">
+    <a href="../index.html#about"><span class="en">About</span><span class="zh">关于</span></a>
+    <a href="../index.html#projects"><span class="en">Projects</span><span class="zh">项目</span></a>
+    <a href="../index.html#experience"><span class="en">Experience</span><span class="zh">经历</span></a>
+    <a href="../index.html#contact"><span class="en">Contact</span><span class="zh">联系</span></a>
+    <button type="button" data-lang-toggle>中文</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+<article class="case">
+<a class="back" href="../index.html#projects"><span class="en">← Projects</span><span class="zh">← 项目</span></a>
+<div class="en"><h1>Investment &amp; Insurance (I&amp;I) Business Performance: Variance and Trend Analysis</h1>
+<p class="meta">HSBC Commercial Banking COO Data Analytics Team · Data Analytics Intern · July – December 2026</p>
+<h2>Problem</h2>
+<p>The team needed to understand movements in the performance of the Investment &amp; Insurance (I&amp;I) business and to work out the drivers behind its growth or decline. This kind of analysis depends on complete inputs: if an input to a report is missing, the trends and variances themselves can be misread.</p>
+<h2>Approach</h2>
+<ul><li>I analysed movements in the Investment &amp; Insurance business through variance and trend analysis, and tried to explain the drivers of growth or decline.</li><li>I identified and fixed a missing weekly data input that affected a recurring report (Corp Visual), and completed the correction and validation of that report.</li><li>I used Copilot to improve the analysis workflow and to frame movements in the figures as business explanations.</li></ul>
+<h2>Result</h2>
+<p>The missing weekly input was fixed and the related report was corrected and validated.</p>
+<h2>Learnings</h2>
+<ul><li>The value of analysis depends on the completeness of its inputs; finding a missing input can be as useful as a new insight.</li><li>Before reading figures as business causes, the data itself needs to be confirmed as reliable.</li><li>Turning movements in figures into business explanations requires reliable data behind them.</li></ul></div>
+<div class="zh"><h1>投资与保险（I&amp;I）业务表现：差异与趋势分析</h1>
+<p class="meta">汇丰商业银行 COO 数据分析团队 · 数据分析实习生 · 2026 年 7 月 – 12 月</p>
+<h2>问题</h2>
+<p>团队需要了解投资与保险（I&amp;I）业务表现的变化，并弄清业务增长或下滑背后的驱动因素。这类分析依赖完整的数据输入；如果报表的某个输入缺失，趋势和差异本身就可能被误读。</p>
+<h2>做法</h2>
+<ul><li>分析投资与保险业务的变动，开展差异与趋势分析，尝试解释增长或下滑的驱动因素。</li><li>定位并修复一个影响定期报表（Corp Visual）的每周数据输入缺失问题，并完成报表的更正与校验。</li><li>借助 Copilot 改进分析流程，把数值变动转化为业务解释。</li></ul>
+<h2>结果</h2>
+<p>这项工作修复了缺失的每周数据输入，并完成了相关报表的更正与校验。</p>
+<h2>收获</h2>
+<ul><li>分析的价值取决于输入是否完整；找到一个缺失的输入，有时和得出一个新洞察同样有用。</li><li>在把数字解读为业务原因之前，需要先确认数据本身可靠。</li><li>把数值变动讲成业务原因，需要有可靠的数据作支撑。</li></ul></div>
+</article>
+</main>
+<footer><div class="wrap"><span>© 2026 Yutian (Frédéric) Li</span><a class="top-link" href="#top"><span class="en">Back to top ↑</span><span class="zh">回到顶部 ↑</span></a></div></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(lang){
+    root.lang = lang==="zh" ? "zh-Hans" : "en";
+    try{localStorage.setItem("site-lang",lang)}catch(e){}
+    document.querySelectorAll("[data-lang-toggle]").forEach(function(b){
+      b.textContent = lang==="zh" ? "English" : "中文";
+      b.setAttribute("aria-label", lang==="zh" ? "Switch to English" : "切换到中文");
+    });
+    document.title = lang==="zh" ? document.body.dataset.titleZh : document.body.dataset.titleEn;
+  }
+  var saved="en";
+  try{saved=localStorage.getItem("site-lang")||"en"}catch(e){}
+  set(saved);
+  document.querySelectorAll("[data-lang-toggle]").forEach(function(b){
+    b.addEventListener("click",function(){ set(root.lang==="zh-Hans"?"en":"zh"); });
+  });
+})();
+</script>
+</body>
+</html>

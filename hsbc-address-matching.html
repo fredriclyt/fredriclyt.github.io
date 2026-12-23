@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Yutian (Frédéric) Li, BBA student in Business Analytics and Computer Science at The University of Hong Kong.">
+<title>Institutional-Client Address Cleansing, Standardisation and Fuzzy Entity Matching · Yutian (Frédéric) Li</title>
+<style>
+:root{color-scheme:light;--paper:#f8f9f4;--ink:#1a2b24;--muted:#4b5951;--accent:#265c46;--rule:#d8dfd4;--tint:#e9efe5;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+p,h1,h2,h3,figure{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:600}
+ul{margin:0;padding:0}
+section[id]{scroll-margin-block-start:1.5rem}
+.wrap{width:min(1064px,calc(100% - 80px));margin-inline:auto}
+html[lang="en"] .zh,html[lang="zh-Hans"] .en{display:none!important}
+.masthead{border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--paper);z-index:5}
+.masthead .wrap{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mark{width:41px;height:41px;display:inline-grid;place-items:center;flex:none;background:var(--tint);border:1px solid #cbd8cc;border-radius:50%;color:#204a38;font:600 16px/1 var(--serif);letter-spacing:-.05em;text-decoration:none}
+.mark:hover{background:#dbe9dc}
+nav{display:flex;align-items:center;gap:clamp(14px,3vw,34px)}
+nav a,nav button{color:var(--muted);font-weight:550;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
+nav a:hover{text-decoration:underline}
+nav button{color:var(--accent)}
+nav button:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,28%);align-items:start;column-gap:clamp(38px,7vw,90px);padding-block:clamp(44px,5vw,70px)}
+.han{color:var(--accent);font-size:16px;letter-spacing:.22em;font-weight:550;margin-bottom:7px}
+.hero h1{font-size:clamp(48px,6.6vw,88px);line-height:1;letter-spacing:-.05em;margin-left:-.03em;text-wrap:balance}
+.bio{max-width:62ch;margin-top:22px;color:var(--muted)}
+.bio p+p{margin-top:12px}
+.bio strong{color:var(--ink);font-weight:650}
+.profile-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:43px;padding:7px 14px;border:1px solid #cbd8cc;border-radius:6px;font-size:14px;font-weight:650;text-decoration:none}
+.btn:hover{background:var(--tint)}
+.btn.primary{background:#224d3a;border-color:#224d3a;color:#fff}
+.btn.primary:hover{background:#153c2b;color:#fff}
+.side{display:grid;gap:16px}
+.portrait{padding:9px;background:var(--tint);border:1px solid #ccd9cc;border-radius:13px}
+.portrait img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
+.card{padding:14px 15px 15px;background:#f0f3ec;border:1px solid var(--rule);border-radius:9px}
+.card h2{font-size:22px;letter-spacing:-.03em;line-height:1.2}
+.card dl{margin:10px 0 0;display:grid;gap:9px}
+.card dt{color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.03em}
+.card dd{margin:1px 0 0;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.chip{display:inline-flex;align-items:center;min-height:28px;padding:2px 8px;border:1px solid #ced9cf;border-radius:5px;background:var(--paper);font-size:13px;font-weight:550}
+.section{border-top:1px solid var(--rule);padding-block:36px 48px}
+.section-title{font-size:clamp(36px,4.3vw,54px);letter-spacing:-.045em;line-height:1.08}
+.prose{max-width:68ch;margin-top:18px;color:var(--muted)}
+.prose p+p{margin-top:12px}
+.prose strong{color:var(--ink);font-weight:650}
+.rows{list-style:none;margin-top:10px}
+.rows>li{border-top:1px solid var(--rule)}
+.rows>li:first-child{border-top:0}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:26px;padding:24px 0;align-items:start}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;background:var(--tint);color:#254936;font-size:11px;font-weight:720;letter-spacing:.045em}
+.when{display:block;margin-top:8px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.row h3{font-size:clamp(21px,2.4vw,27px);line-height:1.2;letter-spacing:-.02em}
+.row h3 a{color:var(--ink);text-decoration:none}
+.row h3 a:hover{color:var(--accent);text-decoration:underline}
+.desc{margin-top:6px;color:var(--muted);font-size:15px;max-width:70ch}
+.links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
+.links a{font-size:13px;font-weight:650;text-decoration-color:#8da494}
+.sub{margin-top:26px;font-size:28px;letter-spacing:-.03em}
+.edu{list-style:none;margin-top:12px}
+.edu li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:26px;padding:14px 0;border-top:1px solid var(--rule)}
+.edu li:first-child{border-top:0}
+.contact-list{list-style:none;margin-top:18px;display:grid;gap:10px}
+.contact-list li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:baseline}
+.contact-list span{color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--rule);padding:21px 0 25px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px}
+.back{display:inline-block;margin-top:34px;font-size:14px;font-weight:650}
+.case{padding-block:18px 60px;max-width:760px}
+.case h1{font-size:clamp(32px,4.2vw,48px);line-height:1.1;letter-spacing:-.035em;margin-top:10px}
+.case .meta{margin-top:12px;color:var(--muted);font-size:14px}
+.case h2{font-size:26px;letter-spacing:-.025em;margin-top:34px;padding-top:22px;border-top:1px solid var(--rule)}
+.case p{margin-top:12px;color:var(--muted)}
+.case ul{margin-top:10px;padding-left:1.15em;color:var(--muted)}
+.case li+li{margin-top:6px}
+@media (max-width:760px){
+ .wrap{width:calc(100% - 40px)}
+ .hero{grid-template-columns:1fr;gap:26px;padding-block:34px 40px}
+ .row,.edu li{grid-template-columns:1fr;gap:8px}
+ .contact-list li{grid-template-columns:1fr;gap:0}
+}
+@media (max-width:520px){
+ .masthead .wrap{min-height:60px;gap:8px}
+ nav{gap:12px;flex-wrap:wrap;justify-content:flex-end}
+ nav a,nav button{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body data-title-en="Institutional-Client Address Cleansing, Standardisation and Fuzzy Entity Matching · Yutian (Frédéric) Li" data-title-zh="机构客户地址清洗、标准化与模糊实体匹配 · 黎宇添">
+
+<header class="masthead"><div class="wrap">
+  <a class="mark" href="../index.html" aria-label="Yutian (Frédéric) Li">FL</a>
+  <nav aria-label="Main">
+    <a href="../index.html#about"><span class="en">About</span><span class="zh">关于</span></a>
+    <a href="../index.html#projects"><span class="en">Projects</span><span class="zh">项目</span></a>
+    <a href="../index.html#experience"><span class="en">Experience</span><span class="zh">经历</span></a>
+    <a href="../index.html#contact"><span class="en">Contact</span><span class="zh">联系</span></a>
+    <button type="button" data-lang-toggle>中文</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+<article class="case">
+<a class="back" href="../index.html#projects"><span class="en">← Projects</span><span class="zh">← 项目</span></a>
+<div class="en"><h1>Institutional-Client Address Cleansing, Standardisation and Fuzzy Entity Matching</h1>
+<p class="meta">HSBC Commercial Banking COO Data Analytics Team · Data Analytics Intern · July – December 2026</p>
+<h2>Problem</h2>
+<p>Institutional-client information is often captured at different times and in different systems, so the same institution can appear with variations in its name or address: addresses may be incomplete or formatted differently, and names may differ in spelling, punctuation or legal suffix. When records cannot be reliably linked to the right client, it is harder to assess institutional-client coverage accurately. The project required cleansing and standardising these addresses and using fuzzy matching to link records that refer to the same institution.</p>
+<h2>Approach</h2>
+<ul><li>Together with a colleague, I held end-to-end ownership of the project, from the cleaning logic through to delivery.</li><li>I first cleansed and standardised the addresses so that later comparisons would be more meaningful, then used fuzzy matching to link records despite small differences.</li><li>I designed entity/record matching rules and an exception-handling path for cases that could not be decided directly.</li><li>I iterated the cleaning logic as we learned more about the data and validated it repeatedly, because some outputs looked plausible but were still wrong.</li><li>I handled larger batches and investigated the production issues that came with them.</li><li>I presented the findings to business stakeholders on three separate occasions and responded to their feedback.</li></ul>
+<h2>Result</h2>
+<p>The project was delivered. It turned scattered, inconsistent institutional-client addresses into structured outputs for downstream analysis and institutional-client coverage, which business users could review, question and give feedback on. The three presentations connected the results back to business needs.</p>
+<h2>Learnings</h2>
+<ul><li>Data quality depends on the user and the purpose: a "clean" address is one that is fit for institutional-client coverage, and records can each look plausible yet be inconsistent with one another.</li><li>Matching is a series of decisions that have to be made and reviewed, not a single rule to apply.</li><li>A process that works on a small sample may not behave the same way at scale.</li><li>Ownership includes communication: analytical work is only complete once it has been explained and understood by its business audience.</li></ul></div>
+<div class="zh"><h1>机构客户地址清洗、标准化与模糊实体匹配</h1>
+<p class="meta">汇丰商业银行 COO 数据分析团队 · 数据分析实习生 · 2026 年 7 月 – 12 月</p>
+<h2>问题</h2>
+<p>机构客户的信息往往在不同时间、不同系统中录入，同一家机构可能以不同的名称或地址出现：地址可能不完整或格式不一，名称可能在拼写、标点或法律后缀上有差异。如果不能把这些记录可靠地对应到同一客户，就难以准确评估机构客户覆盖情况。项目需要把这些地址清洗并标准化，再用模糊匹配把指向同一机构的记录关联起来。</p>
+<h2>做法</h2>
+<ul><li>我和同事一起，从清洗逻辑设计到交付，端到端负责这个项目。</li><li>先清洗、标准化地址，让后续比较更有意义；再通过模糊匹配，在存在细小差异时把记录关联起来。</li><li>设计实体/记录匹配规则，并设置异常处理路径，用来处理无法直接判定的情况。</li><li>随着对数据的了解不断迭代清洗逻辑，并反复校验：有些输出看起来合理，实际上仍然有误，需要专门检查。</li><li>处理更大批量的数据，并排查随之出现的生产问题。</li><li>在三个不同场合向业务相关方汇报项目发现，并根据反馈作出回应。</li></ul>
+<h2>结果</h2>
+<p>项目已交付。它把零散、不一致的机构客户地址整理成结构化输出，供下游分析和机构客户覆盖使用，让业务使用者可以审阅、质疑并给出反馈。三次汇报让项目结果回到业务需求上。</p>
+<h2>收获</h2>
+<ul><li>数据质量取决于使用者和用途：“干净”的地址，是指适合机构客户覆盖这一用途的地址；单条记录看起来合理，彼此之间仍可能不一致。</li><li>匹配是一系列需要作出并复核的判断，而不是套用一条规则就能完成。</li><li>在小样本上可行的流程，放到更大规模时未必表现相同。</li><li>负责一个项目也包括沟通：分析结果只有被传达、被业务方理解，才算完成。</li></ul></div>
+</article>
+</main>
+<footer><div class="wrap"><span>© 2026 Yutian (Frédéric) Li</span><a class="top-link" href="#top"><span class="en">Back to top ↑</span><span class="zh">回到顶部 ↑</span></a></div></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(lang){
+    root.lang = lang==="zh" ? "zh-Hans" : "en";
+    try{localStorage.setItem("site-lang",lang)}catch(e){}
+    document.querySelectorAll("[data-lang-toggle]").forEach(function(b){
+      b.textContent = lang==="zh" ? "English" : "中文";
+      b.setAttribute("aria-label", lang==="zh" ? "Switch to English" : "切换到中文");
+    });
+    document.title = lang==="zh" ? document.body.dataset.titleZh : document.body.dataset.titleEn;
+  }
+  var saved="en";
+  try{saved=localStorage.getItem("site-lang")||"en"}catch(e){}
+  set(saved);
+  document.querySelectorAll("[data-lang-toggle]").forEach(function(b){
+    b.addEventListener("click",function(){ set(root.lang==="zh-Hans"?"en":"zh"); });
+  });
+})();
+</script>
+</body>
+</html>

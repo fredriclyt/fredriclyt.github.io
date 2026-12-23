@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Yutian (Frédéric) Li, BBA student in Business Analytics and Computer Science at The University of Hong Kong.">
+<title>Yutian (Frédéric) Li</title>
+<style>
+:root{color-scheme:light;--paper:#f8f9f4;--ink:#1a2b24;--muted:#4b5951;--accent:#265c46;--rule:#d8dfd4;--tint:#e9efe5;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+p,h1,h2,h3,figure{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:600}
+ul{margin:0;padding:0}
+section[id]{scroll-margin-block-start:1.5rem}
+.wrap{width:min(1064px,calc(100% - 80px));margin-inline:auto}
+html[lang="en"] .zh,html[lang="zh-Hans"] .en{display:none!important}
+.masthead{border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--paper);z-index:5}
+.masthead .wrap{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mark{width:41px;height:41px;display:inline-grid;place-items:center;flex:none;background:var(--tint);border:1px solid #cbd8cc;border-radius:50%;color:#204a38;font:600 16px/1 var(--serif);letter-spacing:-.05em;text-decoration:none}
+.mark:hover{background:#dbe9dc}
+nav{display:flex;align-items:center;gap:clamp(14px,3vw,34px)}
+nav a,nav button{color:var(--muted);font-weight:550;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
+nav a:hover{text-decoration:underline}
+nav button{color:var(--accent)}
+nav button:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,28%);align-items:start;column-gap:clamp(38px,7vw,90px);padding-block:clamp(44px,5vw,70px)}
+.han{color:var(--accent);font-size:16px;letter-spacing:.22em;font-weight:550;margin-bottom:7px}
+.hero h1{font-size:clamp(48px,6.6vw,88px);line-height:1;letter-spacing:-.05em;margin-left:-.03em;text-wrap:balance}
+.bio{max-width:62ch;margin-top:22px;color:var(--muted)}
+.bio p+p{margin-top:12px}
+.bio strong{color:var(--ink);font-weight:650}
+.profile-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:43px;padding:7px 14px;border:1px solid #cbd8cc;border-radius:6px;font-size:14px;font-weight:650;text-decoration:none}
+.btn:hover{background:var(--tint)}
+.btn.primary{background:#224d3a;border-color:#224d3a;color:#fff}
+.btn.primary:hover{background:#153c2b;color:#fff}
+.side{display:grid;gap:16px}
+.portrait{padding:9px;background:var(--tint);border:1px solid #ccd9cc;border-radius:13px}
+.portrait img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
+.card{padding:14px 15px 15px;background:#f0f3ec;border:1px solid var(--rule);border-radius:9px}
+.card h2{font-size:22px;letter-spacing:-.03em;line-height:1.2}
+.card dl{margin:10px 0 0;display:grid;gap:9px}
+.card dt{color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.03em}
+.card dd{margin:1px 0 0;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.chip{display:inline-flex;align-items:center;min-height:28px;padding:2px 8px;border:1px solid #ced9cf;border-radius:5px;background:var(--paper);font-size:13px;font-weight:550}
+.section{border-top:1px solid var(--rule);padding-block:36px 48px}
+.section-title{font-size:clamp(36px,4.3vw,54px);letter-spacing:-.045em;line-height:1.08}
+.prose{max-width:68ch;margin-top:18px;color:var(--muted)}
+.prose p+p{margin-top:12px}
+.prose strong{color:var(--ink);font-weight:650}
+.rows{list-style:none;margin-top:10px}
+.rows>li{border-top:1px solid var(--rule)}
+.rows>li:first-child{border-top:0}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:26px;padding:24px 0;align-items:start}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;background:var(--tint);color:#254936;font-size:11px;font-weight:720;letter-spacing:.045em}
+.when{display:block;margin-top:8px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.row h3{font-size:clamp(21px,2.4vw,27px);line-height:1.2;letter-spacing:-.02em}
+.row h3 a{color:var(--ink);text-decoration:none}
+.row h3 a:hover{color:var(--accent);text-decoration:underline}
+.desc{margin-top:6px;color:var(--muted);font-size:15px;max-width:70ch}
+.links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
+.links a{font-size:13px;font-weight:650;text-decoration-color:#8da494}
+.sub{margin-top:26px;font-size:28px;letter-spacing:-.03em}
+.edu{list-style:none;margin-top:12px}
+.edu li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:26px;padding:14px 0;border-top:1px solid var(--rule)}
+.edu li:first-child{border-top:0}
+.contact-list{list-style:none;margin-top:18px;display:grid;gap:10px}
+.contact-list li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:baseline}
+.contact-list span{color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--rule);padding:21px 0 25px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px}
+.back{display:inline-block;margin-top:34px;font-size:14px;font-weight:650}
+.case{padding-block:18px 60px;max-width:760px}
+.case h1{font-size:clamp(32px,4.2vw,48px);line-height:1.1;letter-spacing:-.035em;margin-top:10px}
+.case .meta{margin-top:12px;color:var(--muted);font-size:14px}
+.case h2{font-size:26px;letter-spacing:-.025em;margin-top:34px;padding-top:22px;border-top:1px solid var(--rule)}
+.case p{margin-top:12px;color:var(--muted)}
+.case ul{margin-top:10px;padding-left:1.15em;color:var(--muted)}
+.case li+li{margin-top:6px}
+@media (max-width:760px){
+ .wrap{width:calc(100% - 40px)}
+ .hero{grid-template-columns:1fr;gap:26px;padding-block:34px 40px}
+ .row,.edu li{grid-template-columns:1fr;gap:8px}
+ .contact-list li{grid-template-columns:1fr;gap:0}
+}
+@media (max-width:520px){
+ .masthead .wrap{min-height:60px;gap:8px}
+ nav{gap:12px;flex-wrap:wrap;justify-content:flex-end}
+ nav a,nav button{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body data-title-en="Yutian (Frédéric) Li" data-title-zh="黎宇添 · Yutian (Frédéric) Li">
+
+<header class="masthead"><div class="wrap">
+  <a class="mark" href="index.html" aria-label="Yutian (Frédéric) Li">FL</a>
+  <nav aria-label="Main">
+    <a href="index.html#about"><span class="en">About</span><span class="zh">关于</span></a>
+    <a href="index.html#projects"><span class="en">Projects</span><span class="zh">项目</span></a>
+    <a href="index.html#experience"><span class="en">Experience</span><span class="zh">经历</span></a>
+    <a href="index.html#contact"><span class="en">Contact</span><span class="zh">联系</span></a>
+    <button type="button" data-lang-toggle>中文</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+
+<section class="hero" id="top">
+  <div>
+    <p class="han">黎宇添</p>
+    <h1>Yutian (Frédéric) Li</h1>
+    <div class="bio">
+      <p class="en">I am a second-year <strong>BBA student in Business Analytics and Computer Science</strong> at <strong>The University of Hong Kong</strong>, expecting to graduate in 2029.</p>
+      <p class="zh">我是<strong>香港大学</strong>工商管理学士二年级学生，双主修<strong>商业分析与计算机科学</strong>，预计 2029 年毕业。</p>
+      <p class="en">I interned with the Commercial Banking COO Data Analytics team at <strong>HSBC</strong> in Hong Kong and the FinTech team at <strong>EY</strong> in Shenzhen. In spring 2027, I will be on exchange at <strong>Peking University’s Guanghua School of Management</strong>.</p>
+      <p class="zh">我曾在香港<strong>汇丰</strong>商业银行 COO 数据分析团队和深圳<strong>安永</strong>金融科技团队实习。2027 年春季，我将前往<strong>北京大学光华管理学院</strong>交流。</p>
+      <p class="en">I am interested in quantitative research, markets, risk, private credit and investment.</p>
+      <p class="zh">我关注量化、市场、风险、私募信贷与投资方向。</p>
+    </div>
+    <div class="profile-links">
+      <a class="btn primary" href="mailto:lytrick.b@icloud.com"><span class="en">Email ↗</span><span class="zh">邮箱 ↗</span></a>
+      <a class="btn" href="https://www.linkedin.com/in/frederic-li-yt">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/fredriclyt">GitHub ↗</a>
+    </div>
+  </div>
+  <aside class="side">
+    <!-- To add a portrait, uncomment the next block and upload portrait.jpg next to index.html.
+    <figure class="portrait"><img src="portrait.jpg" alt="Yutian (Frédéric) Li"></figure>
+    -->
+    <div class="card">
+      <h2><span class="en">At a glance</span><span class="zh">概况</span></h2>
+      <dl>
+        <div><dt><span class="en">Education</span><span class="zh">教育</span></dt><dd><span class="en">HKU · BBA, Business Analytics &amp; Computer Science</span><span class="zh">香港大学 · 商业分析与计算机科学</span></dd></div>
+        <div><dt><span class="en">Honours</span><span class="zh">学业荣誉</span></dt><dd>Dean’s List (2025–26)</dd></div>
+        <div><dt><span class="en">Languages</span><span class="zh">语言</span></dt><dd class="chips"><span class="chip">English · IELTS 7.5</span><span class="chip"><span class="en">Mandarin</span><span class="zh">普通话</span></span><span class="chip"><span class="en">Cantonese</span><span class="zh">粤语</span></span><span class="chip"><span class="en">French · basic</span><span class="zh">法语 · 基础</span></span></dd></div>
+      </dl>
+    </div>
+  </aside>
+</section>
+
+<section class="section" id="about">
+  <h2 class="section-title"><span class="en">About</span><span class="zh">关于</span></h2>
+  <div class="prose">
+    <p class="en">I am Yutian (Frédéric) Li, a second-year undergraduate at The University of Hong Kong, double-majoring in Business Analytics and Computer Science. In the spring of 2027, I will join an academic exchange at Peking University’s Guanghua School of Management.</p>
+    <p class="zh">我是黎宇添，香港大学本科二年级学生，双主修商业分析与计算机科学。2027 年春季，我将前往北京大学光华管理学院参加学术交流。</p>
+    <p class="en">My internships centred on data and financial analysis. At HSBC, I worked on cleansing, standardising and fuzzy matching institutional-client address data, redesigned a news-automation workflow with Python and Copilot/GenAI, and analysed changes in Investment &amp; Insurance business performance. At EY, I worked in FinTech and asset-liability management (ALM) risk, covering risk and capital measurement, regulatory limits, and liquidity and interest-rate risk reporting.</p>
+    <p class="zh">在实习中，我主要做数据和金融分析相关的工作。在汇丰，我参与了机构客户地址数据的清洗、标准化与模糊匹配，用 Python 和 Copilot / 生成式 AI 重做了新闻自动化流程，并分析了投资与保险业务的表现变化。在安永，我参与了金融科技与资产负债管理（ALM）风险相关工作，涉及风险与资本计量、监管限额，以及流动性和利率风险报告。</p>
+    <p class="en">I hope to keep building in quantitative research, markets, risk, private credit and investment.</p>
+    <p class="zh">我希望在量化、市场、风险、私募信贷和投资方向继续深入。</p>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <h2 class="section-title"><span class="en">Projects</span><span class="zh">项目</span></h2>
+  <ul class="rows">
+    <li><div class="row">
+  <div><span class="tag"><span class="en">HSBC</span><span class="zh">汇丰</span></span><span class="when"><span class="en">Jul – Dec 2026</span><span class="zh">2026 年 7–12 月</span></span></div>
+  <div>
+    <h3><a href="projects/hsbc-address-matching.html"><span class="en">Institutional-Client Address Cleansing, Standardisation and Fuzzy Entity Matching</span><span class="zh">机构客户地址清洗、标准化与模糊实体匹配</span></a></h3>
+    <p class="desc"><span class="en">Cleaned and standardised institutional-client addresses, then used fuzzy matching to link records that referred to the same institution.</span><span class="zh">清洗并标准化机构客户地址，再用模糊匹配把指向同一机构的记录关联起来。</span></p>
+    <div class="links"><a href="projects/hsbc-address-matching.html"><span class="en">Read the case →</span><span class="zh">阅读案例 →</span></a></div>
+  </div>
+</div></li><li><div class="row">
+  <div><span class="tag"><span class="en">HSBC</span><span class="zh">汇丰</span></span><span class="when"><span class="en">Jul – Dec 2026</span><span class="zh">2026 年 7–12 月</span></span></div>
+  <div>
+    <h3><a href="projects/hsbc-news-automation.html"><span class="en">Redesigning a News-Automation Workflow with Copilot / GenAI</span><span class="zh">用 Copilot / 生成式 AI 重构新闻自动化流程</span></a></h3>
+    <p class="desc"><span class="en">Redesigned an existing news workflow with Python, configurable rules and Copilot / GenAI, and delivered new sample layouts for discussion.</span><span class="zh">用 Python、可配置规则和 Copilot / 生成式 AI 重做了现有新闻流程，并交付了新版样例供讨论。</span></p>
+    <div class="links"><a href="projects/hsbc-news-automation.html"><span class="en">Read the case →</span><span class="zh">阅读案例 →</span></a></div>
+  </div>
+</div></li><li><div class="row">
+  <div><span class="tag"><span class="en">HSBC</span><span class="zh">汇丰</span></span><span class="when"><span class="en">Jul – Dec 2026</span><span class="zh">2026 年 7–12 月</span></span></div>
+  <div>
+    <h3><a href="projects/hsbc-ii-performance.html"><span class="en">Investment &amp; Insurance (I&amp;I) Business Performance: Variance and Trend Analysis</span><span class="zh">投资与保险（I&amp;I）业务表现：差异与趋势分析</span></a></h3>
+    <p class="desc"><span class="en">Analysed changes in Investment &amp; Insurance business performance through variance and trend analysis.</span><span class="zh">通过差异与趋势分析，研究投资与保险业务表现的变化。</span></p>
+    <div class="links"><a href="projects/hsbc-ii-performance.html"><span class="en">Read the case →</span><span class="zh">阅读案例 →</span></a></div>
+  </div>
+</div></li><li><div class="row">
+  <div><span class="tag"><span class="en">HSBC</span><span class="zh">汇丰</span></span><span class="when"><span class="en">Jul – Dec 2026</span><span class="zh">2026 年 7–12 月</span></span></div>
+  <div>
+    <h3><a href="projects/hsbc-web-scraping.html"><span class="en">Public-Information Web Scraping: Structuring Alternative Data for MI Dashboards and Sector Analysis</span><span class="zh">公开信息抓取：为管理信息看板与行业分析整理另类数据</span></a></h3>
+    <p class="desc"><span class="en">Built scraping workflows that turned public web information into structured data for management-information dashboards and sector analysis.</span><span class="zh">搭建抓取流程，把公开网页信息整理成管理信息看板和行业分析可用的结构化数据。</span></p>
+    <div class="links"><a href="projects/hsbc-web-scraping.html"><span class="en">Read the case →</span><span class="zh">阅读案例 →</span></a></div>
+  </div>
+</div></li><li><div class="row">
+  <div><span class="tag"><span class="en">EY</span><span class="zh">安永</span></span><span class="when"><span class="en">Mar – May 2026</span><span class="zh">2026 年 3–5 月</span></span></div>
+  <div>
+    <h3><a href="projects/ey-alm-risk.html"><span class="en">FinTech Internship: Asset &amp; Liability Management, Risk and Capital Measurement</span><span class="zh">金融科技实习：资产负债管理与风险、资本计量</span></a></h3>
+    <p class="desc"><span class="en">Worked on fixed-income analytics, balance-sheet optimisation and regulatory risk reporting for asset and liability management.</span><span class="zh">参与资产负债管理相关的固收分析、资产负债表优化和监管风险报告。</span></p>
+    <div class="links"><a href="projects/ey-alm-risk.html"><span class="en">Read the case →</span><span class="zh">阅读案例 →</span></a></div>
+  </div>
+</div></li><li><div class="row">
+  <div><span class="tag">GitHub</span><span class="when"><span class="en">Personal project</span><span class="zh">个人项目</span></span></div>
+  <div>
+    <h3><span class="en">Market Data Automation &amp; Due Diligence Toolkit</span><span class="zh">市场数据自动化与尽职调查工具</span></h3>
+    <p class="desc"><span class="en">Python tools that extract income statements from Hong Kong annual-report PDFs and collect company profiles of HKEX-listed equities.</span><span class="zh">用 Python 从港股年报 PDF 中提取利润表，并收集港交所上市股票的公司资料。</span></p>
+    <div class="links">
+      <a href="https://github.com/fredriclyt/hk-financial-pdf-extractor">hk-financial-pdf-extractor ↗</a>
+      <a href="https://github.com/fredriclyt/hkex-company-profiles-scraper">hkex-company-profiles-scraper ↗</a>
+    </div>
+  </div>
+</div></li>
+  </ul>
+</section>
+
+<section class="section" id="experience">
+  <h2 class="section-title"><span class="en">Experience</span><span class="zh">经历</span></h2>
+  <ul class="rows">
+    <li><div class="row"><div><span class="tag">HSBC</span><span class="when"><span class="en">Jul – Dec 2026</span><span class="zh">2026 年 7–12 月</span></span></div><div>
+      <h3><span class="en">Data Analytics Intern, Commercial Banking COO</span><span class="zh">商业银行 COO 数据分析实习生</span></h3>
+      <p class="desc"><span class="en">Hong Kong</span><span class="zh">香港</span></p>
+      <ul class="desc" style="padding-left:1.1em">
+        <li class="en">Worked end to end on cleansing, standardising and fuzzy matching institutional-client address data, designed matching rules and exception handling, and presented findings three times to business leaders.</li>
+        <li class="zh">参与了机构客户地址数据的端到端清洗、标准化与模糊匹配，设计了匹配规则与异常处理，并向业务负责人汇报了三次。</li>
+        <li class="en">Redesigned an existing news-automation workflow with Python and configurable YAML rules, used Copilot/GenAI to improve programme logic and output presentation, and delivered new sample layouts for discussion.</li>
+        <li class="zh">用 Python 和可配置的 YAML 规则重做了现有新闻自动化流程，借助 Copilot / 生成式 AI 改进了程序逻辑和输出呈现，并交付了新版样例供讨论。</li>
+        <li class="en">Analysed Investment &amp; Insurance business performance through variance and trend analysis, and identified and fixed a missing weekly data input that affected reporting.</li>
+        <li class="zh">对投资与保险业务表现做了差异与趋势分析，并定位、修复了一处影响报表的每周数据输入缺失。</li>
+        <li class="en">Built web-scraping workflows that turned unstructured public web information into structured data for dashboards and sector analysis.</li>
+        <li class="zh">搭建了公开信息抓取流程，把非结构化网页信息整理成看板和行业分析可用的结构化数据。</li>
+      </ul>
+    </div></div></li>
+    <li><div class="row"><div><span class="tag">EY</span><span class="when"><span class="en">Mar – May 2026</span><span class="zh">2026 年 3–5 月</span></span></div><div>
+      <h3><span class="en">FinTech Intern, ALM &amp; Risk Management</span><span class="zh">金融科技实习生（资产负债管理与风险管理）</span></h3>
+      <p class="desc"><span class="en">Ernst &amp; Young, Engine Group · Shenzhen</span><span class="zh">安永 Engine Group · 深圳</span></p>
+      <p class="desc"><span class="en">Worked in FinTech and ALM risk, covering risk and capital measurement, regulatory limits, and liquidity and interest-rate risk reporting.</span><span class="zh">参与了金融科技与资产负债管理风险工作，涉及风险与资本计量、监管限额，以及流动性和利率风险报告。</span></p>
+    </div></div></li>
+    <li><div class="row"><div><span class="tag">HKU</span><span class="when"><span class="en">Sep 2025 – Present</span><span class="zh">2025 年 9 月至今</span></span></div><div>
+      <h3><span class="en">AI Financial Content Research Assistant</span><span class="zh">人工智能金融内容研究助理</span></h3>
+      <p class="desc"><span class="en">The University of Hong Kong · Hong Kong</span><span class="zh">香港大学 · 香港</span></p>
+      <p class="desc"><span class="en">Designed a Python validation framework for evaluating AI-generated financial content.</span><span class="zh">设计了用于评估人工智能生成金融内容的 Python 校验框架。</span></p>
+    </div></div></li>
+  </ul>
+
+  <h3 class="sub"><span class="en">Education</span><span class="zh">教育</span></h3>
+  <ul class="edu">
+    <li><span class="when" style="margin-top:0"><span class="en">2025 – 2029 (Expected)</span><span class="zh">2025–2029（预计）</span></span><div><strong><span class="en">The University of Hong Kong</span><span class="zh">香港大学</span></strong><p class="desc"><span class="en">BBA in Business Analytics &amp; Computer Science (Double Major) · Dean’s List (2025–26) · IELTS 7.5</span><span class="zh">工商管理学士（商业分析与计算机科学双主修）· Dean’s List（2025–26）· IELTS 7.5</span></p></div></li>
+    <li><span class="when" style="margin-top:0"><span class="en">Spring 2027</span><span class="zh">2027 年春季</span></span><div><strong><span class="en">Peking University, Guanghua School of Management</span><span class="zh">北京大学光华管理学院</span></strong><p class="desc"><span class="en">Academic exchange</span><span class="zh">学术交流</span></p></div></li>
+  </ul>
+
+  <h3 class="sub"><span class="en">Leadership &amp; Activities</span><span class="zh">领导力与活动</span></h3>
+  <ul class="edu">
+    <li><span class="when" style="margin-top:0">HKU</span><div><p class="desc" style="margin-top:0"><span class="en">Student Ambassador · Student Academic Advisor</span><span class="zh">学生大使 · 学生学业顾问</span></p></div></li>
+    <li><span class="when" style="margin-top:0">2025–26</span><div><strong><span class="en">AMPB “Meet the Practitioners”</span><span class="zh">AMPB “Meet the Practitioners”</span></strong><p class="desc"><span class="en">Selected participant</span><span class="zh">入选学员</span></p></div></li>
+    <li><span class="when" style="margin-top:0"><span class="en">Aug 2025 – Present</span><span class="zh">2025 年 8 月至今</span></span><div><strong><span class="en">HKU Business Consulting Club (UBCC)</span><span class="zh">香港大学商业咨询社团（UBCC）</span></strong><p class="desc"><span class="en">Member</span><span class="zh">成员</span></p></div></li>
+    <li><span class="when" style="margin-top:0"><span class="en">Awards</span><span class="zh">奖项</span></span><div><p class="desc" style="margin-top:0"><span class="en">Wu Shufang Memorial Scholarship, HKU Business School (2025–26)</span><span class="zh">港大经管学院吴淑芳纪念奖学金（2025–26）</span></p></div></li>
+  </ul>
+</section>
+
+<!-- Works: reserved for future AI history / reading videos. Add a Works link to the nav once the first video is ready.
+<section class="section" id="works">
+  <h2 class="section-title">Works</h2>
+</section>
+-->
+
+<section class="section" id="contact">
+  <h2 class="section-title"><span class="en">Contact</span><span class="zh">联系</span></h2>
+  <ul class="contact-list">
+    <li><span><span class="en">Email</span><span class="zh">邮箱</span></span><a href="mailto:lytrick.b@icloud.com">lytrick.b@icloud.com</a></li>
+    <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/frederic-li-yt">linkedin.com/in/frederic-li-yt</a></li>
+    <li><span>GitHub</span><a href="https://github.com/fredriclyt">github.com/fredriclyt</a></li>
+  </ul>
+</section>
+
+</main>
+<footer><div class="wrap"><span>© 2026 Yutian (Frédéric) Li</span><a class="top-link" href="#top"><span class="en">Back to top ↑</span><span class="zh">回到顶部 ↑</span></a></div></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(lang){
+    root.lang = lang==="zh" ? "zh-Hans" : "en";
+    try{localStorage.setItem("site-lang",lang)}catch(e){}
+    document.querySelectorAll("[data-lang-toggle]").forEach(function(b){
+      b.textContent = lang==="zh" ? "English" : "中文";
+      b.setAttribute("aria-label", lang==="zh" ? "Switch to English" : "切换到中文");
+    });
+    document.title = lang==="zh" ? document.body.dataset.titleZh : document.body.dataset.titleEn;
+  }
+  var saved="en";
+  try{saved=localStorage.getItem("site-lang")||"en"}catch(e){}
+  set(saved);
+  document.querySelectorAll("[data-lang-toggle]").forEach(function(b){
+    b.addEventListener("click",function(){ set(root.lang==="zh-Hans"?"en":"zh"); });
+  });
+})();
+</script>
+</body>
+</html>
